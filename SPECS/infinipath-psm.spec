@@ -1,17 +1,16 @@
 # infinipath-psm
 Summary: QLogic PSM Libraries
 Name: infinipath-psm
-Version: 3.1
-Release: 3.r364.1140_open%{?dist}
+Version: 3.2
+Release: 2_ga8c3e3e_open.2%{?dist}
 License: BSD or GPLv2
 ExclusiveArch: x86_64
 Group: System Environment/Libraries
-URL: https://github.com/01org/psm/archive/r364.1140_open.tar.gz
-Source0: psm-r364.1140_open.tar.gz
+URL: http://www.openfabrics.org/downloads/infinipath-psm/infinipath-psm-3.2-2_ga8c3e3e_open.tar.gz
+Source0: infinipath-psm-3.2-2_ga8c3e3e_open.tar.gz
 Source1: ipath.rules
-Patch0: infinipath-psm-1.13-execstack.patch
+Patch0: infinipath-psm-3.2-build.patch
 Patch1: infinipath-psm-warnings.patch
-Patch2: infinipath-psm-3.1-edata.patch
 Prefix: /usr
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root
 Requires(post): /sbin/ldconfig
@@ -39,19 +38,18 @@ interfaces in parallel environments.
 Development files for the libpsm_infinipath library
 
 %prep
-%setup -q -n psm-r364.1140_open
-%patch0 -p1 -b .execstack
+%setup -q -n infinipath-psm-3.2-2_ga8c3e3e_open
+%patch0 -p1 -b .build
 %patch1 -p1 -b .warnings
-%patch2 -p1 -b .edata
 
 %build
-%{__make} 
+make XCFLAGS="%{optflags}"
 
 %install
 rm -rf $RPM_BUILD_ROOT
 mkdir -p $RPM_BUILD_ROOT
 export DESTDIR=$RPM_BUILD_ROOT
-%{__make} install
+make install
 mkdir -p $RPM_BUILD_ROOT%{_sysconfdir}/udev/rules.d
 cp %{SOURCE1} $RPM_BUILD_ROOT%{_sysconfdir}/udev/rules.d/60-ipath.rules
 
@@ -78,6 +76,18 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Mon Mar 3 2014 Jay Fenlason <fenlason@redhat.com> -3.2-2_ga8c3e3e_open.2
+- Update the -build patch and this spec file so the library is built
+  with the standard optimization and security flags.
+  Resolves: rhbz1070814
+
+* Thu Jan 16 2014 Jay Fenlason <fenlason@redhat.com> -3.2-2_ga8c3e3e_open.1
+- New upstream version
+  Resolves: rhbz727555
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.1-4.r364.1140_open
+- Mass rebuild 2013-12-27
+
 * Tue Nov 26 2013 Jay Fenlason <fenlason@redhat.com> 3.1-3.r364.1140_open
 - Fix the path to the udev file to close
   Resolves: rhbz1034508 - [RHEL-7.0] /dev/ipath* permissions are wrong
