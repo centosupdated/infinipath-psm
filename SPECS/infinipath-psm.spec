@@ -1,12 +1,12 @@
 # infinipath-psm
-%global git_version 25_g326b95a_open
+%global git_version 26_g604758e_open
 %global _hardened_build 1
 %global MAKEARG PSM_HAVE_SCIF=0 MIC=0
 
 Summary: QLogic PSM Libraries
 Name: infinipath-psm
 Version: 3.3
-Release: %{git_version}.1%{?dist}
+Release: %{git_version}.2%{?dist}
 License: BSD or GPLv2
 ExclusiveArch: x86_64
 Group: System Environment/Libraries
@@ -15,7 +15,7 @@ URL: https://www.openfabrics.org/
 # The upstream git repo
 # git://github.com/01org/psm
 # The exact hash we used to create our local tarball
-# 326b95a386f7aeb56743d0b09b2f68f07b856f28
+# 604758e76dc31e68d1de736ccf5ddf16cb22355b
 Source0: %{name}-%{version}-%{git_version}.tar.gz
 Source1: ipath.rules
 Patch2: remove-executable-permissions-for-header-files.patch
@@ -30,7 +30,6 @@ Requires: udev
 BuildRequires: gcc
 BuildRequires: libuuid-devel
 Conflicts: infinipath-libs <= %{version}-%{release}
-Obsoletes: libpsm2-compat
 
 %package devel
 Summary: Development files for QLogic PSM
@@ -87,6 +86,14 @@ install -m 0644 %{SOURCE1} %{buildroot}%{_sysconfdir}/udev/rules.d/60-ipath.rule
 %{_includedir}/psm_mq.h
 
 %changelog
+* Tue Jan  9 2018 Honggang Li <honli@redhat.com> - 3.3-26_g604758e_open.2
+- No longer obsoletes libpsm2-compat
+- Resolves: bz1531317
+
+* Fri Oct  6 2017 Honggang Li <honli@redhat.com> - 3.3-26_g604758e_open.1
+- Rebase to latest upstream release.
+- Resolves: bz1451813
+
 * Mon Feb 27 2017 Honggang Li <honli@redhat.com> - 3.3-25_g326b95a_open.1
 - Rebase to latest upstream release.
 - Resolves: bz1381971
